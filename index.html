@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERIACARE | Gestión geriátrica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2>GERIACARE</h2>
+            <p class="subtitulo">Gestión geriátrica</p>
+        </div>
+
+        <nav>
+            <a href="#" class="activo" data-seccion="inicio">⌂ Inicio</a>
+            <a href="#" data-seccion="residentes">♙ Residentes</a>
+            <a href="#" data-seccion="evaluaciones">♡ Evaluaciones</a>
+            <a href="#" data-seccion="incidencias">⚠ Incidencias</a>
+            <a href="#" data-seccion="reportes">▤ Reportes</a>
+        </nav>
+
+        <div class="usuario">
+            <strong>Administrador</strong>
+            <p>Panel de gestión</p>
+        </div>
+    </aside>
+
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="seccion">
+            <header class="encabezado">
+                <div>
+                    <h1>Panel principal</h1>
+                    <p>Bienvenido al sistema GERIACARE</p>
+                </div>
+                <span class="estado">● Sistema activo</span>
+            </header>
+
+            <section class="bienvenida">
+                <h2>¡Bienvenido a GERIACARE!</h2>
+                <p>Plataforma de apoyo para la gestión, atención y seguimiento de adultos mayores.</p>
+            </section>
+
+            <section class="estadisticas">
+                <article class="tarjeta">
+                    <span>♙</span>
+                    <h3>Residentes</h3>
+                    <p class="numero" id="totalResidentes">0</p>
+                    <small>Registrados en el sistema</small>
+                </article>
+
+                <article class="tarjeta">
+                    <span>♡</span>
+                    <h3>Evaluaciones</h3>
+                    <p class="numero" id="totalEvaluaciones">0</p>
+                    <small>Evaluaciones realizadas</small>
+                </article>
+
+                <article class="tarjeta">
+                    <span>⚠</span>
+                    <h3>Incidencias</h3>
+                    <p class="numero" id="totalIncidencias">0</p>
+                    <small>Registros de incidencias</small>
+                </article>
+            </section>
+        </section>
+
+        <!-- RESIDENTES -->
+        <section id="residentes" class="seccion oculto">
+            <header class="encabezado">
+                <div>
+                    <h1>Registro de residentes</h1>
+                    <p>Administración de información de los residentes</p>
+                </div>
+            </header>
+
+            <div class="actividad">
+                <h2>Nuevo residente</h2>
+
+                <form id="formResidente">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" required placeholder="Nombre del residente">
+
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" min="1" max="120" required placeholder="Edad">
+
+                    <label for="habitacion">Habitación</label>
+                    <input type="text" id="habitacion" required placeholder="Número de habitación">
+
+                    <button type="submit">Guardar residente</button>
+                </form>
+            </div>
+
+            <div class="actividad">
+                <h2>Residentes registrados</h2>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Edad</th>
+                                <th>Habitación</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaResidentes"></tbody>
+                    </table>
+                </div>
+                <p id="mensajeVacio" class="mensaje-vacio">Todavía no hay residentes registrados.</p>
+            </div>
+        </section>
+
+        <!-- EVALUACIONES -->
+        <section id="evaluaciones" class="seccion oculto">
+            <header class="encabezado">
+                <div>
+                    <h1>Evaluación geriátrica</h1>
+                    <p>Seguimiento del estado general de los residentes</p>
+                </div>
+            </header>
+
+            <div class="actividad">
+                <h2>Nueva evaluación</h2>
+
+                <form id="formEvaluacion">
+                    <label for="residenteEval">Nombre del residente</label>
+                    <select id="residenteEval" required>
+                        <option value="">Selecciona un residente</option>
+                    </select>
+
+                    <label for="fechaEval">Fecha de evaluación</label>
+                    <input type="date" id="fechaEval" required>
+
+                    <label for="tipoEval">Tipo de evaluación</label>
+                    <select id="tipoEval" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Movilidad">Movilidad</option>
+                        <option value="Nutrición">Nutrición</option>
+                        <option value="Cognitiva">Cognitiva</option>
+                        <option value="Bienestar general">Bienestar general</option>
+                    </select>
+
+                    <label for="observacionesEval">Observaciones</label>
+                    <textarea id="observacionesEval" rows="4"
+                        placeholder="Escribe las observaciones de la evaluación" required></textarea>
+
+                    <button type="submit">Guardar evaluación</button>
+                </form>
+            </div>
+
+            <div class="actividad">
+                <h2>Evaluaciones registradas</h2>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Residente</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Observaciones</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaEvaluaciones"></tbody>
+                    </table>
+                </div>
+                <p id="mensajeEvaluaciones" class="mensaje-vacio">Todavía no hay evaluaciones registradas.</p>
+            </div>
+        </section>
+
+        <!-- INCIDENCIAS -->
+        <section id="incidencias" class="seccion oculto">
+            <header class="encabezado">
+                <div>
+                    <h1>Registro de incidencias</h1>
+                    <p>Seguimiento de situaciones reportadas</p>
+                </div>
+            </header>
+
+            <div class="actividad">
+                <h2>Nueva incidencia</h2>
+
+                <form id="formIncidencia">
+                    <label for="residenteInc">Residente</label>
+                    <select id="residenteInc" required>
+                        <option value="">Selecciona un residente</option>
+                    </select>
+
+                    <label for="fechaInc">Fecha</label>
+                    <input type="date" id="fechaInc" required>
+
+                    <label for="tipoInc">Tipo de incidencia</label>
+                    <select id="tipoInc" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Caída reportada">Caída reportada</option>
+                        <option value="Cambio en estado general">Cambio en estado general</option>
+                        <option value="Incidente en habitación">Incidente en habitación</option>
+                        <option value="Otra situación">Otra situación</option>
+                    </select>
+
+                    <label for="descripcionInc">Descripción</label>
+                    <textarea id="descripcionInc" rows="4"
+                        placeholder="Describe lo ocurrido" required></textarea>
+
+                    <label for="prioridadInc">Nivel de atención</label>
+                    <select id="prioridadInc" required>
+                        <option value="">Selecciona el nivel</option>
+                        <option value="Informativo">Informativo</option>
+                        <option value="Requiere seguimiento">Requiere seguimiento</option>
+                        <option value="Atención prioritaria">Atención prioritaria</option>
+                    </select>
+
+                    <button type="submit">Guardar incidencia</button>
+                </form>
+            </div>
+
+            <div class="actividad">
+                <h2>Incidencias registradas</h2>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Residente</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Nivel</th>
+                                <th>Descripción</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaIncidencias"></tbody>
+                    </table>
+                </div>
+                <p id="mensajeIncidencias" class="mensaje-vacio">Todavía no hay incidencias registradas.</p>
+            </div>
+        </section>
+
+        <!-- REPORTES CON GRAFICAS -->
+        <section id="reportes" class="seccion oculto">
+            <header class="encabezado">
+                <div>
+                    <h1>Reportes generales</h1>
+                    <p>Estadísticas y seguimiento de GERIACARE</p>
+                </div>
+            </header>
+
+            <section class="estadisticas">
+                <article class="tarjeta">
+                    <span>♙</span>
+                    <h3>Total de residentes</h3>
+                    <p class="numero" id="reporteResidentes">0</p>
+                </article>
+
+                <article class="tarjeta">
+                    <span>♡</span>
+                    <h3>Total de evaluaciones</h3>
+                    <p class="numero" id="reporteEvaluaciones">0</p>
+                </article>
+
+                <article class="tarjeta">
+                    <span>⚠</span>
+                    <h3>Total de incidencias</h3>
+                    <p class="numero" id="reporteIncidencias">0</p>
+                </article>
+            </section>
+
+            <div class="actividad">
+                <h2>Comparación general</h2>
+                <p class="descripcion-grafica">Cantidad de registros en cada módulo.</p>
+                <div id="graficaGeneral"></div>
+            </div>
+
+            <div class="actividad">
+                <h2>Incidencias por nivel de atención</h2>
+                <p class="descripcion-grafica">Distribución de las incidencias registradas.</p>
+                <div id="graficaPrioridad"></div>
+            </div>
+
+            <div class="actividad">
+                <h2>Resumen de incidencias</h2>
+                <p id="resumenReportes">No hay incidencias registradas.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
